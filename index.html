@@ -30,6 +30,7 @@ h1{font-size:clamp(2rem,8vw,4rem)}
 .card.text p{margin:0;min-height:0;max-width:none;font-size:1rem;line-height:1.6;text-shadow:none}
 #album{cursor:default}
 video#bg{object-fit:cover}
+canvas{z-index:3;pointer-events:none}
 </style>
 </head>
 <body>
@@ -40,7 +41,7 @@ video#bg{object-fit:cover}
 <main>
   <h1 id="title"></h1>
   <div id="album" aria-label="Οι φωτογραφίες μας"></div>
-  <p id="msg" aria-live="polite">Σου έφτιαξα έναν μικρό ουρανό. Πάτα το κουμπί.</p>
+  <p id="msg" aria-live="polite">Μάζεψα μερικές από τις στιγμές μας. Πάτα το κουμπί.</p>
   <button id="btn">Άναψε ένα πυροτέχνημα</button>
 </main>
 <script>
@@ -50,6 +51,8 @@ const MESSAGES = [
   "Σ' ευχαριστώ που ήσουν το αγαπημένο μου κομμάτι της χρονιάς. 💛🫂",
   "Μου αρέσει πολύ ο τρόπος που γελάς. 💛🫂",
   "Κάνεις τις συνηθισμένες μέρες να μοιάζουν ξεχωριστές. 💛🫂",
+  "Ακόμα και οι πιο κρύες βραδιές είναι ζεστές δίπλα σου. 💛🫂",
+  "Μαζί σου, ακόμα κι ένα απόγευμα με Lego γίνεται αγαπημένη ανάμνηση. 💛🫂",
   "Ανυπομονώ να δω τι θα μας φέρει η νέα χρονιά. 💛🫂",
   "Καλή χρονιά, με πολλές ακόμα βόλτες και γέλια οι δυο μας. 💛🫂"
 ];
@@ -122,7 +125,7 @@ function boom(px, py){
 }
 const random = () => boom(c.width*(.15+Math.random()*.7), c.height*(.1+Math.random()*.4));
 
-c.onclick = e => boom(e.clientX, e.clientY);
+document.addEventListener("click", e => { if (!e.target.closest("button, #cover")) boom(e.clientX, e.clientY); });
 
 (function draw(){
   x.globalCompositeOperation = "destination-out";
